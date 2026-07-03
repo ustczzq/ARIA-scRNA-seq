@@ -16,4 +16,18 @@ library(viridis)
 library(reshape2)
 library(RColorBrewer)
 
-merged_sce <- readRDS("完整整合的merged_sce.rds")
+#CD8 T cells pseudotime
+merged_sce <- readRDS("PBMC_merged_sce.rds")
+CD8 <- subset(CD8, subset = bigcelltype %in% c("CD8T"))
+CD8 <- subset(CD8, 
+              subset = celltype != "T-proliferating" &
+                celltype != "MAIT")
+
+
+
+
+
+
+
+
+
