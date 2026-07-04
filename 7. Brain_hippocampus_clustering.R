@@ -9,7 +9,6 @@ library(dplyr)
 library(scDblFinder)
 library(SCP)
 
-#PRJNA1182356
 sample_paths <- list.dirs(brain_hippocampus_raw_10x_folder)[-1]
 names(sample_paths) <- basename(sample_paths)
 seurat_list <- lapply(tmp, function(path) {
@@ -31,7 +30,34 @@ merged_seurat <- PercentageFeatureSet(merged_seurat,  features = HB_genes,col.na
 
 #QC
 seurat_list <- SplitObject(merged_seurat, split.by = "orig.ident")
+mark_doublets <- function(seurat_obj) {
+  seurat_obj <- subset(seurat_obj, 
+                       subset = 
+                         nCount_RNA > 200 & 
+                         nFeature_RNA > 200 & 
+                         nFeature_RNA < 6000 & 
+                         percent_mito < 10 &
+                         percent_hb < 1)
+  sce <- as.SingleCellExperiment(seurat_obj)
+  sce <- scDblFinder(sce, dbr = 0.1, dbr.sd = 0.2)
+  seurat_obj$scDblFinder.score <- sce$scDblFinder.score
+  seurat_obj$scDblFinder.class <- sce$scDblFinder.class
+  print(table(seurat_obj$scDblFinder.class))
+  return(seurat_obj)
+}
+for (i in seq_along(seurat_list)) { 
+  tryCatch({
+    seurat_list[[i]] <- mark_doublets(seurat_list[[i]])
+    cat(paste0("successfully carried out ", i, " seurat object\n"))
+  }, error = function(e) {
+    cat(paste0("error in ", i, " seurat object: ", conditionMessage(e), "\n"))
+  })
+}
+merged_sce <- merge(seurat_list[[1]], 
+                    y = seurat_list[-1])
 
+#remove scDblFinder-predicted doublets
+merged_sce <- subset(merged_sce, subset = scDblFinder.class %in% c("singlet"))
 
 
 
