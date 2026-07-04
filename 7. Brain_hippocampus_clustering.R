@@ -87,3 +87,4 @@ DotPlot(merged_sce,
         axis.text.y = element_text(size = 12, color = "black")) +
   scale_y_discrete(limits = rev(cluster_order)) +
   scale_color_gradient2(low = "lightgrey", mid = "pink", high = "red")
+saveRDS(merged_sce, "Brain_merged_sce.rds")
