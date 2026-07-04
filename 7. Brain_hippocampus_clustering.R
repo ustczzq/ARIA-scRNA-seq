@@ -59,39 +59,31 @@ merged_sce <- merge(seurat_list[[1]],
 #remove scDblFinder-predicted doublets
 merged_sce <- subset(merged_sce, subset = scDblFinder.class %in% c("singlet"))
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+merged_sce <- Seurat::NormalizeData(merged_sce, verbose = FALSE)
+merged_sce <- FindVariableFeatures(merged_sce, selection.method = "vst", nfeatures = 3000)
+variable_features <- VariableFeatures(merged_sce)
+mito_genes <- rownames(merged_sce)[grep("^MT-", rownames(merged_sce),ignore.case = T)]
+ribo_genes <- rownames(merged_sce)[grep("^Rp[sl]", rownames(merged_sce),ignore.case = T)]
+variable_features_filtered <- setdiff(variable_features, c(mito_genes, ribo_genes))
+VariableFeatures(merged_sce) <- variable_features_filtered
+merged_sce <- ScaleData(merged_sce, verbose = FALSE)
+merged_sce <- RunPCA(merged_sce, verbose = FALSE)
+VariableFeaturePlot(merged_sce)
+merged_sce <- RunHarmony(merged_sce, group.by.vars = c("orig.ident","dataset"))
+ElbowPlot(merged_sce, ndims = 50)
+merged_sce <- RunUMAP(merged_sce, reduction = "harmony", dims = 1:30)
+CellDimPlot(merged_sce, reduction = "umap", group.by = "seurat_clusters", label = T, raster = FALSE, pt.size = .1)
+#Manually remove doublets and debris using gene expression data. Re-cluster and annotate major cell populations (Omitted).
+CellDimPlot(merged_sce, group.by="celltype", reduction="UMAP",show_stat = FALSE, theme_use = "theme_blank", pt.alpha = 0.5) #UMAP visualization of PBMCs, dot colored by cell types
+CellDimPlot(merged_sce, group.by="dataset", reduction="UMAP",show_stat = FALSE, theme_use = "theme_blank", pt.alpha = 0.5) #UMAP visualization of PBMCs, dot colored by distinct cohorts
+markers_refined <- c("CD3E","CD163","P2RY12","CLDN5","MYH11","RGS5","FBLN1","SLC47A1","LHFPL3","ST18","NRGN","GAD2","GFAP", "CFAP299")
+cluster_order <- c("T Cell", "Perivascular Macrophage", "Microglia", "Endothelial Cell", "Smooth Muscle Cell", "Pericyte", "Perivascular Fibroblast", "Meningeal Fibroblast",
+                   "OPC", "Oligo", "Excitatory Neuron", "Inhibitory Neuron", "Astrocyte", "Ependymal Cell")
+DotPlot(merged_sce, 
+              features = markers_refined, 
+              group.by = "celltype") + 
+  RotatedAxis() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1, size = 12, color = "black"),
+        axis.text.y = element_text(size = 12, color = "black")) +
+  scale_y_discrete(limits = rev(cluster_order)) +
+  scale_color_gradient2(low = "lightgrey", mid = "pink", high = "red")
