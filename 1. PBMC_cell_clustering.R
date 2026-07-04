@@ -79,3 +79,15 @@ merged_sce <- FindNeighbors(merged_sce, reduction = "harmony", dims = 1:25)
 merged_sce <- FindClusters(merged_sce, resolution = 0.1)
 CellDimPlot(merged_sce, reduction = "umap", group.by = "seurat_clusters", label = F, raster = FALSE, pt.size = .1)
 #Manually remove doublets and debris using gene expression data. Re-cluster and annotate major cell populations (Omitted).
+CellDimPlot(merged_sce, reduction = "umap", group.by = "bigcelltype", label = F, raster = FALSE, pt.size = .1) #UMAP visualization of PBMCs, dot colored by major cell types
+CellDimPlot(merged_sce, reduction = "umap", group.by = "drug", label = F, raster = FALSE, pt.size = .1) #UMAP visualization of PBMCs, dot colored by distinct cohorts
+markers_refined <- c("CD3D","CD4","CD8A","TRDC","NKG7","CD79A","CST3","FCER1A","CD34","PPBP")
+cluster_order <- c("CD4T","CD8T","ydT","NK","B","Monocyte","DC","Progenitor","Platelet")
+DotPlot(merged_sce, 
+              features = markers_refined, 
+              group.by = "bigcelltype") + 
+  RotatedAxis() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1, size = 12, color = "black"),
+        axis.text.y = element_text(size = 12, color = "black")) +
+  scale_y_discrete(limits = rev(cluster_order)) + 
+  scale_color_gradient2(low = "lightgrey", mid = "pink", high = "red")
