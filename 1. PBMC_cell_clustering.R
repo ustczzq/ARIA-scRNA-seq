@@ -11,7 +11,7 @@ library(SCP)
 
 sample_paths <- list.dirs(raw_10x_folder)[-1]
 names(sample_paths) <- basename(sample_paths)
-seurat_list <- lapply(tmp, function(path) {
+seurat_list <- lapply(sample_paths, function(path) {
   CreateSeuratObject(counts = Read10X(path),
                      min.cells = 3, 
                      min.features = 200, 
