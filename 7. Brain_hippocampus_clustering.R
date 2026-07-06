@@ -58,6 +58,9 @@ merged_sce <- merge(seurat_list[[1]],
 
 #remove scDblFinder-predicted doublets
 merged_sce <- subset(merged_sce, subset = scDblFinder.class %in% c("singlet"))
+merged_sce$dataset <- ifelse(merged_sce$orig.ident %in% c("A42","A43","A44","A44_brain","A45","A46","A48","A51","A52","A54","A55"), "PRJNA1182356",
+                           ifelse(merged_sce$orig.ident %in% c("AD1","AD2","AD3","AD4","AD5","AD6","AD7","AD8","AD9"), "GSE163577",
+                                  ifelse(merged_sce$orig.ident %in% c("10","26","28","2","4","12","3","30","34","1"), "GSE268609",NA)))
 
 merged_sce <- Seurat::NormalizeData(merged_sce, verbose = FALSE)
 merged_sce <- FindVariableFeatures(merged_sce, selection.method = "vst", nfeatures = 3000)
