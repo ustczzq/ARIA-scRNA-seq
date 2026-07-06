@@ -79,8 +79,8 @@ merged_sce <- FindNeighbors(merged_sce, reduction = "harmony", dims = 1:30)
 merged_sce <- FindClusters(merged_sce, resolution = 0.2)
 CellDimPlot(merged_sce, reduction = "umap", group.by = "seurat_clusters", label = T, raster = FALSE, pt.size = .1)
 #Manually remove doublets and debris using gene expression data. Re-cluster and annotate major cell populations (Omitted).
-CellDimPlot(merged_sce, group.by="celltype", reduction="UMAP",show_stat = FALSE, theme_use = "theme_blank", pt.alpha = 0.5) #UMAP visualization of PBMCs, dot colored by cell types
-CellDimPlot(merged_sce, group.by="dataset", reduction="UMAP",show_stat = FALSE, theme_use = "theme_blank", pt.alpha = 0.5) #UMAP visualization of PBMCs, dot colored by distinct cohorts
+CellDimPlot(merged_sce, group.by="celltype", reduction="UMAP",show_stat = FALSE, theme_use = "theme_blank", pt.alpha = 0.5) #UMAP visualization of hippocampal brain cells, dot colored by cell types
+CellDimPlot(merged_sce, group.by="dataset", reduction="UMAP",show_stat = FALSE, theme_use = "theme_blank", pt.alpha = 0.5) #UMAP visualization of hippocampal brain cells, dot colored by distinct cohorts
 markers_refined <- c("CD3E","CD163","P2RY12","CLDN5","MYH11","RGS5","FBLN1","SLC47A1","LHFPL3","ST18","NRGN","GAD2","GFAP", "CFAP299")
 cluster_order <- c("T Cell", "Perivascular Macrophage", "Microglia", "Endothelial Cell", "Smooth Muscle Cell", "Pericyte", "Perivascular Fibroblast", "Meningeal Fibroblast",
                    "OPC", "Oligo", "Excitatory Neuron", "Inhibitory Neuron", "Astrocyte", "Ependymal Cell")
