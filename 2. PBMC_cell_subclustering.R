@@ -211,6 +211,7 @@ library(harmony)
 library(reshape2)
 library(ggpubr)
 
+merged_sce <- readRDS("PBMC_merged_sce.rds")
 
 colors <- c('#4b6aa8','#3ca0cf','#c376a7','#ad98c3','#cea5c7',
             '#53738c','#a5a9b0','#a78982','#696a6c','#92699e',
