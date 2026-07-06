@@ -171,7 +171,7 @@ plot_genes_branched_pseudotime(mycds[genes,],
                                      cell_size = 0.1,
                                      min_expr = 0.01) +
   scale_color_manual(values = colors)+ 
-  coord_cartesian(ylim = c(0.01, 1)) #Expression dynamics of genes across the two cell-fate branchs of CD8⁺ T-cell subpopulations along pseudotime
+  coord_cartesian(ylim = c(0.01, 1)) #Expression dynamics of genes across the two cell-fate branchs of B cell subpopulations along pseudotime
 genes <- row.names(subset(fData(mycds),
                           gene_short_name %in% c("FOS","JUN")))
 plot_genes_branched_pseudotime(mycds[genes,],
@@ -182,7 +182,7 @@ plot_genes_branched_pseudotime(mycds[genes,],
                                      cell_size = 0.1,
                                      min_expr = 0.1) +
   scale_color_manual(values = colors)+ 
-  coord_cartesian(ylim = c(0.1, 10)) #Expression dynamics of genes across the two cell-fate branchs of CD8⁺ T-cell subpopulations along pseudotime
+  coord_cartesian(ylim = c(0.1, 10)) #Expression dynamics of genes across the two cell-fate branchs of B cell subpopulations along pseudotime
 
 #BEAM
 BEAM_res <- BEAM(mycds, 
