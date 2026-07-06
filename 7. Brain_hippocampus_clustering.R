@@ -72,6 +72,8 @@ VariableFeaturePlot(merged_sce)
 merged_sce <- RunHarmony(merged_sce, group.by.vars = c("orig.ident","dataset"))
 ElbowPlot(merged_sce, ndims = 50)
 merged_sce <- RunUMAP(merged_sce, reduction = "harmony", dims = 1:30)
+merged_sce <- FindNeighbors(merged_sce, reduction = "harmony", dims = 1:30)
+merged_sce <- FindClusters(merged_sce, resolution = 0.2)
 CellDimPlot(merged_sce, reduction = "umap", group.by = "seurat_clusters", label = T, raster = FALSE, pt.size = .1)
 #Manually remove doublets and debris using gene expression data. Re-cluster and annotate major cell populations (Omitted).
 CellDimPlot(merged_sce, group.by="celltype", reduction="UMAP",show_stat = FALSE, theme_use = "theme_blank", pt.alpha = 0.5) #UMAP visualization of PBMCs, dot colored by cell types
