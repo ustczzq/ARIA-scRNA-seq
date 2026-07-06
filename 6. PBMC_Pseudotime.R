@@ -8,7 +8,7 @@ library(tidyr)
 library(cowplot)
 library(ClusterGVis) 
 
-#CD8 T cells pseudotime
+#CD8⁺ T cells pseudotime
 merged_sce <- readRDS("PBMC_merged_sce.rds")
 CD8 <- subset(merged_sce, subset = bigcelltype %in% c("CD8T"))
 CD8 <- subset(CD8, 
