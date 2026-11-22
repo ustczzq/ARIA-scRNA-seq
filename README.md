@@ -1,6 +1,6 @@
 # Single-cell analysis of peripheral blood mononuclear cells derived from Alzheimer's disease patients receiving anti-Aβ antibody treatment. 
 ## Overview
-This repository provides code used for scRNA-seq, TCR-seq, and BCR-seq analyses of over 500,000 PBMCs from 22 patients (16 in the SHR-1707 cohort, 6 in the lecanemab cohort).
+This repository provides code used for scRNA-seq, TCR-seq, and BCR-seq analyses of over 390,000 PBMCs from 16 patients.
 ## Software requirements
 ・R (v4.4.2)
 ・Python (v3.10.19)
