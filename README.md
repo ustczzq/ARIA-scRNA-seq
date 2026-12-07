@@ -15,5 +15,5 @@ This repository provides code used for scRNA-seq, TCR-seq, and BCR-seq analyses 
 ・Monocle (v2.32.0)
 ・ggplot2 (v3.5.1)
 ## Data availability
-Raw sequencing data will be deposited in the Genome Sequence Archive (GSA) before manuscript acceptance. Processed sequencing data will be deposited in Figshare before manuscript acceptance.
+Raw sequencing data will be deposited in the Genome Sequence Archive (GSA) before manuscript acceptance.
 
